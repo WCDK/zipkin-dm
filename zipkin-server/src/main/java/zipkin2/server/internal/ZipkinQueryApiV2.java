@@ -28,6 +28,8 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
+
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import zipkin2.Call;
@@ -61,7 +63,7 @@ public class ZipkinQueryApiV2 {
   ZipkinQueryApiV2(
     StorageComponent storage,
     @Value("${zipkin.storage.type:mem}") String storageType,
-    @Value("${zipkin.query.lookback:86400000}") long defaultLookback, // 1 day in millis
+    @Value("${zipkin.query.lookdback:86400000}") long defaultLookback, // 1 day in millis
     @Value("${zipkin.query.names-max-age:300}") int namesMaxAge, // 5 minutes
     @Value("${zipkin.storage.autocomplete-keys:}") List<String> autocompleteKeys
   ) {

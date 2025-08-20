@@ -8,6 +8,7 @@ import org.slf4j.bridge.SLF4JBridgeHandler;
 import org.springframework.boot.SpringBootConfiguration;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.boot.builder.SpringApplicationBuilder;
+import org.springframework.context.annotation.ComponentScan;
 import zipkin2.server.internal.EnableZipkinServer;
 import zipkin2.server.internal.ZipkinActuatorImporter;
 import zipkin2.server.internal.ZipkinModuleImporter;
@@ -30,6 +31,7 @@ import zipkin2.server.internal.banner.ZipkinBanner;
 @SpringBootConfiguration
 @EnableAutoConfiguration
 @EnableZipkinServer
+@ComponentScan(basePackages = {"org.jooq.**"})
 public class ZipkinServer {
   static {
     SLF4JBridgeHandler.removeHandlersForRootLogger();

@@ -25,8 +25,8 @@
 
   <modules>
     <module>cassandra</module>
-    <module>mysql-v1</module>
     <module>elasticsearch</module>
+    <module>dameng</module>
   </modules>
 
   <dependencies>
@@ -66,6 +66,12 @@
       <artifactId>junit-jupiter</artifactId>
       <version>${testcontainers.version}</version>
       <scope>test</scope>
+      <exclusions>
+        <exclusion>
+          <groupId>org.jetbrains</groupId>
+          <artifactId>annotations</artifactId>
+        </exclusion>
+      </exclusions>
     </dependency>
   </dependencies>
 </project>

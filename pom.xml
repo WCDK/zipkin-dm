@@ -504,6 +504,7 @@
             <start-elasticsearch>SCRIPT_STYLE</start-elasticsearch>
             <start-kafka-zookeeper>SCRIPT_STYLE</start-kafka-zookeeper>
             <start-mysql>SCRIPT_STYLE</start-mysql>
+            <start-dm>SCRIPT_STYLE</start-dm>
             <start-nginx>SCRIPT_STYLE</start-nginx>
             <start-zipkin>SCRIPT_STYLE</start-zipkin>
             <!-- docker/**/docker-healthcheck -->

@@ -9,11 +9,11 @@ import org.springframework.context.annotation.Import;
 import zipkin2.server.internal.activemq.ZipkinActiveMQCollectorConfiguration;
 import zipkin2.server.internal.brave.ZipkinSelfTracingConfiguration;
 import zipkin2.server.internal.cassandra3.ZipkinCassandra3StorageConfiguration;
+import zipkin2.server.internal.dameng.ZipkinDmStorageConfiguration;
 import zipkin2.server.internal.elasticsearch.ZipkinElasticsearchStorageConfiguration;
 import zipkin2.server.internal.eureka.ZipkinEurekaDiscoveryConfiguration;
 import zipkin2.server.internal.health.ZipkinHealthController;
 import zipkin2.server.internal.kafka.ZipkinKafkaCollectorConfiguration;
-import zipkin2.server.internal.mysql.ZipkinMySQLStorageConfiguration;
 import zipkin2.server.internal.prometheus.ZipkinMetricsController;
 import zipkin2.server.internal.prometheus.ZipkinPrometheusMetricsConfiguration;
 import zipkin2.server.internal.pulsar.ZipkinPulsarCollectorConfiguration;
@@ -28,7 +28,8 @@ import zipkin2.server.internal.ui.ZipkinUiConfiguration;
   ZipkinUiConfiguration.class,
   ZipkinCassandra3StorageConfiguration.class,
   ZipkinElasticsearchStorageConfiguration.class,
-  ZipkinMySQLStorageConfiguration.class,
+  ZipkinDmStorageConfiguration.class,
+//  ZipkinMySQLStorageConfiguration.class,
   ZipkinScribeCollectorConfiguration.class,
   ZipkinSelfTracingConfiguration.class,
   ZipkinQueryApiV2.class,
@@ -36,7 +37,7 @@ import zipkin2.server.internal.ui.ZipkinUiConfiguration;
   ZipkinGrpcCollector.class,
   ZipkinActiveMQCollectorConfiguration.class,
   ZipkinKafkaCollectorConfiguration.class,
-  ZipkinRabbitMQCollectorConfiguration.class, 
+  ZipkinRabbitMQCollectorConfiguration.class,
   ZipkinPulsarCollectorConfiguration.class,
   ZipkinMetricsController.class,
   ZipkinHealthController.class,

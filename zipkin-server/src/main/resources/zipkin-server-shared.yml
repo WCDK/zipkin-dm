@@ -116,7 +116,7 @@ zipkin:
     autocomplete-keys: ${AUTOCOMPLETE_KEYS:}
     autocomplete-ttl: ${AUTOCOMPLETE_TTL:3600000}
     autocomplete-cardinality: 20000
-    type: ${STORAGE_TYPE:mem}
+    type: ${DB_TYPE:dm}
     throttle:
       enabled: ${STORAGE_THROTTLE_ENABLED:false}
       min-concurrency: ${STORAGE_THROTTLE_MIN_CONCURRENCY:10}
@@ -174,6 +174,15 @@ zipkin:
       db: ${MYSQL_DB:zipkin}
       max-active: ${MYSQL_MAX_CONNECTIONS:10}
       use-ssl: ${MYSQL_USE_SSL:false}
+    dm:
+      jdbc-url: jdbc:dm://${DM_IP:127.0.0.1}:${DM_P:25236}/${DM_SCHEMA:ZIPKIN}
+      host: ${DM_IP:127.0.0.1}
+      port: ${DM_P:25236}
+      username: ${DM_USER:zipkin}
+      password: ${DM_PAD:QxtdZipkin@2025}
+      db: ${DM_SCHEMA:ZIPKIN}
+      max-active: ${DM_MAX_CONNECTIONS:10}
+      use-ssl: ${DM_USE_SSL:false}
   ui:
     enabled: ${UI_ENABLED:${QUERY_ENABLED:true}}
     ## Values below here are mapped to ZipkinUiProperties, served as /config.json
@@ -194,6 +203,11 @@ zipkin:
     instrumented: .*
     # URL placed into the <base> tag in the HTML
     base-path: /zipkin
+    legacy:
+      enabled: false
+      lens:
+        enabled: true
+        assets-directory: file:../zipkin-lens/dist/
 
 # We are using Armeria instead of Tomcat. Have it inherit the default configuration from Spring
 spring.main.web-application-type: none
@@ -222,8 +236,8 @@ armeria:
 
 spring:
   jmx:
-     # reduce startup time by excluding unexposed JMX service
-     enabled: false
+    # reduce startup time by excluding unexposed JMX service
+    enabled: false
   mvc:
     favicon:
       # zipkin has its own favicon
@@ -295,8 +309,8 @@ management:
       enabled: false
     info:
       enabled: false
-# Disabling auto time http requests since it is added in ZipkinPrometheusMetricsConfiguration
-# In Zipkin we use different naming for the http requests duration
+  # Disabling auto time http requests since it is added in ZipkinPrometheusMetricsConfiguration
+  # In Zipkin we use different naming for the http requests duration
   metrics:
     web:
       server:
