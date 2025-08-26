@@ -175,12 +175,13 @@ final class DmSpanConsumer implements SpanConsumer {
           org.jooq.Field[] o1 = (org.jooq.Field[]) o;
           List<org.jooq.Field> list = Arrays.asList(o1);
           String sql = insert.getSQL();
-          String pattern = "\\(\".*\"\\)";
+          String pattern =  "\\(\".*\"\\).*values";
           Pattern r = Pattern.compile(pattern);
           Matcher m = r.matcher(sql);
           if (m.find()) {
             String group = m.group();
-            String s = group.replace("\"", "").replaceAll("^\\(|\\)$","").replaceAll("\s*","");
+//            String s = group.replace("\"", "").replaceAll("^\\(|\\)$","").replaceAll("\s*","");
+            String s =  group.replace("\"", "").replaceAll("^\\(|\\).*values","").replaceAll("\s*","");
             String[] split = s.split(",");
             List<String> list1 = Arrays.asList(split);
             org.jooq.Field[] collect = new org.jooq.Field[list1.size()];
